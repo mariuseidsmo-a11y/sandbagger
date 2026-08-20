@@ -386,7 +386,8 @@ input:focus,select:focus{box-shadow:0 0 0 3px var(--accent-bg);}
 <script>
 const {useState,useEffect}=React;
 const _hCreate=React.createElement;
-let CURLANG="no";
+let CURLANG=(function(){try{return localStorage.getItem("sb_lang")==="en"?"en":"no";}catch(e){return "no";}})();
+try{document.documentElement.lang=CURLANG;}catch(e){}
 const EN={"✓ På":"✓ On","På":"On","Av":"Off","Øl av":"Beer off","🤖 Ny AI-regel":"🤖 New AI rule","🤖 Lager regel...":"🤖 Making rule...","🤖 Lager fersk regel...":"🤖 Making fresh rule...","Neste hull — velg banker:":"Next hole — choose banker:","Første ball på grønn":"First ball on the green","Nærmest flagget":"Closest to the pin","Første i hullet":"First in the hole","9 poeng per hull: 5-3-1 (klare plasser). Likt deles.":"9 points per hole: 5-3-1 (clear places). Ties are split.","9 poeng per hull: 4-3-2-0 (klare). Likt deles mellom like.":"9 points per hole: 4-3-2-0 (clear). Ties split among equals.","Vinn et hull alene = fang kaninen 🐇. Neste som vinner alene stjeler den. Hold ved H9 = halv pott. Hold ved H18 = full pott.":"Win a hole outright = catch the rabbit 🐇. Next to win outright steals it. Hold at H9 = half pot, H18 = full pot.","Beste (laveste) ball per hull teller for laget. Lavest total mot par vinner. Hver spiller logger sitt slag — appen velger den beste.":"The best (lowest) ball per hole counts for the team. Lowest total vs par wins. Each player logs their shot — the app picks the best.","ℹ️ Spillregler":"ℹ️ Game rules","▲ Skjul":"▲ Hide","Stilling":"Standings","Fremre 9":"Front 9"," Bakre 9":" Back 9","Totalt":"Total","Alle jukser. Vi teller.":"Everyone cheats. We keep score.","💡 Tre kamper: Fremre 9, Bakre 9, Totalt 18. Du kan vinne 0-3 av dem!":"💡 Three matches: Front 9, Back 9, Total 18. You can win 0-3 of them!","💡 Banker vs alle. Vinner du = bankeren betaler. Taper du = du betaler bankeren.":"💡 Banker vs everyone. You win = banker pays. You lose = you pay the banker.","⚠️ Øl-modus krever 18+":"⚠️ Beer mode requires 18+","💰 Pengeopgjør":"💰 Money settlement","3 veddemål: Fremre 9, Bakre 9 og Totalt. Flest hull vunnet i perioden vinner.":"3 bets: Front 9, Back 9 and Total. Most holes won in the period wins.","⬆️⬇️ HIGH-LOW":"⬆️⬇️ HIGH-LOW","ØL-TRACKER 🍺":"BEER TRACKER 🍺","Widmark-formelen beregner gjenværende promille fra FØR runden.":"The Widmark formula estimates remaining BAC from before the round.","Under 18":"Under 18","Legg til for øl-modus":"Add for beer mode","Golf for dei som ikke tar seg sjølv for seriøst":"Golf for those who dont take themselves too seriously","SAND":"SAND","BAGGER":"BAGGER","Har du spilt før? Gjenopprett profil":"Played before? Restore profile","SANDBAGGER":"SANDBAGGER","Norsk alkohollov krever aldersbekreftelse":"Norwegian alcohol law requires age verification","Er du over 18 år?":"Are you over 18?","FØDSELSDATO":"DATE OF BIRTH","✅ Bekreft og fortsett":"✅ Confirm and continue","⛳ SANDBAGGER":"⛳ SANDBAGGER","Din profil":"Your profile","Bli med i runde":"Join round","Bli med":"Join","Velkommen tilbake!":"Welcome back!","▶ Fortsett runde":"▶ Continue round","Start ny / Hent runde med kode":"Start new / Fetch round with code","Legg til spiller":"Add player","ROM-KODE":"ROOM CODE","✕ Fjern":"✕ Remove","Spill & HCP-modus":"Game & HCP mode","Velg spill og scoring":"Choose game and scoring","Velg spill":"Choose game","Handicap-modus":"Handicap mode","Bonuser, Straffer & Penger":"Bonuses, Penalties & Money","Bonuser":"Bonuses","Straffer":"Penalties","🐍 Slangen":"🐍 The Snake","Sist til å 3-putte betaler på slutten":"Last to 3-putt pays at the end","💰 Pengespill":"💰 Money game","Kr per hendelse/poeng":"Kr per event/point","Kr per poeng/hendelse":"Kr per point/event","Øl-modus 🍺":"Beer mode 🍺","Øl-modus":"Beer mode","Sporer promille og gir ekstra HCP til gode":"Tracks BAC and gives extra HCP to the good players","🍺 Slik funker øl-HCP:":"🍺 How beer HCP works:","Gå til Min Side og registrer fødselsdato for å låse opp.":"Go to My Page and set your date of birth to unlock.","⏰ Drukket noe FØR runden?":"⏰ Had anything to drink BEFORE the round?","Antall enheter":"Number of units","Minutter siden":"Minutes ago","Scorekort & Baneinformasjon":"Scorecard & Course info","Skann banekortet med AI eller fyll inn manuelt":"Scan the course card with AI or fill in manually","📷 Skann banekort med AI":"📷 Scan course card with AI","🤖 Analyser scorekort med AI":"🤖 Analyze scorecard with AI","🤖 AI leser scorekortet...":"🤖 AI is reading the scorecard...","⛳ Tee-boks per spiller":"⛳ Tee box per player","📋 Baneinformasjon":"📋 Course info","Banens navn":"Course name","Course Rating":"Course Rating","Slope":"Slope","Antall hull":"Number of holes","Par per hull":"Par per hole","Handicap-indeks per hull":"Handicap index per hole","Klar! 🏌️":"Ready! 🏌️","⛳ Start runde!":"⛳ Start round!","Runden er ferdig!":"The round is over!","Scorekort":"Scorecard","📊 Rundestatistikk":"📊 Round statistics","Birdies":"Birdies","Pars":"Pars","Over par":"Over par","🍺 Ølrapport":"🍺 Beer report","Topp promille":"Top BAC","Totale enheter":"Total units","STABLEFORD":"STABLEFORD","🏌️ NASSAU":"🏌️ NASSAU","Pågår...":"In progress...","Saldo":"Balance","SKINS 🏆":"SKINS 🏆","🐇 RABBIT":"🐇 RABBIT","Fremre H1-9":"Front H1-9","Bakre H10-18":"Back H10-18","🃏 Rule Change":"🃏 Rule Change","🔄 Bytt regel":"🔄 Change rule","✏️ Lag egen":"✏️ Write your own","🗳️ Alle enige! Velg:":"🗳️ Everyone agrees! Choose:","🎲 Trekk tilfeldig ny regel":"🎲 Draw a random new rule","🐺 WOLF":"🐺 WOLF","🐺 Wolf velger partner etter drives:":"🐺 Wolf picks a partner after the drives:","Stilling":"Standings","🎯 NINES":"🎯 NINES","Poengstilling":"Points standings","Høyest slag betaler lavest slag ":"Highest score pays lowest score ","⬆️ Betaler":"⬆️ Pays","⬇️ Mottar":"⬇️ Receives","🎯 BINGO BANGO BONGO":"🎯 BINGO BANGO BONGO","3 poeng per hull":"3 points per hole","🃏 JOKER GOLF":"🃏 JOKER GOLF","Matchplay med jokerkort":"Match play with joker cards","Ingen kort igjen":"No cards left","Matchplay hull vunnet":"Match play holes won","🏦 Banker":"🏦 Banker","💰 Banker saldo":"💰 Banker balance","Lag A":"Team A","Lag B":"Team B","⚙️ Innstillinger":"⚙️ Settings","🍺 Øl-modus":"🍺 Beer mode","⏰ Drakk noe FØR runden?":"⏰ Drank anything BEFORE the round?","HENDELSER 🏌️":"EVENTS 🏌️"};
 // Editorial-oversettingar (taglines, spillskildringar, Rule Change-reglar).
 const EN2={
@@ -396,6 +397,35 @@ const EN2={
 "🍺 Under 0.2‰ — ingen ekstra slag ennå":"🍺 Under 0.2‰ — no extra strokes yet",
 "Ett veddemål på 9 hull: flest vunne hull vinner.":"One bet over 9 holes: most holes won wins.",
 "📜 Full personvernerklæring og vilkår →":"📜 Full privacy policy and terms →",
+"Kom i gang →":"Get started →",
+"🌐 Språk / Language":"🌐 Language / Språk",
+"Golf for de som ikke tar seg selv for seriøst":"Golf for people who don't take themselves too seriously",
+"Handicap er bare et tall. Scoren er en løgn.":"Handicap is just a number. The score is a lie.",
+"Alle har en unnskyldning. Vi har en app.":"Everyone has an excuse. We have an app.",
+"Vi teller ikke OB.":"We don't count OB.",
+"Spill løst. Drikk hardt. Vinn.":"Play loose. Drink hard. Win.",
+"Fordi noen må tape.":"Because somebody has to lose.",
+"Din handicap er ikke det eneste som lyver.":"Your handicap isn't the only thing lying.",
+"Golf, men morsommere.":"Golf, but funnier.",
+"Par er for folk som ikke drikker.":"Par is for people who don't drink.",
+"Runden er ikke over før ølet er tomt.":"The round isn't over until the beer is.",
+"Du slår ikke bedre. Men du bryr deg mindre.":"You don't hit it better. You just care less.",
+"Fordi greenen alltid er grønnere på andre siden.":"Because the green is always greener on the other side.",
+"Spill ærlig. Lyv om scoren.":"Play honest. Lie about the score.",
+"Bunker? Kaller det en sandkasse.":"Bunker? We call it a sandbox.",
+"Tap med stil. Vinn med ydmykhet. Jukse med kløkt.":"Lose with style. Win with humility. Cheat with finesse.",
+"Golf er 90% mental. Resten er også mental.":"Golf is 90% mental. The rest is mental too.",
+"Det er ikke juks om du ikke blir tatt.":"It's not cheating if you don't get caught.",
+"Alle er god på driving range.":"Everyone is great on the driving range.",
+"Ingen husker hvem som kom på andreplass.":"Nobody remembers who came second.",
+"Det regnes ikke om det ikke er i hull.":"It doesn't count unless it's in the hole.",
+"For de som er bedre etter 3 øl. 🍺":"For those who play better after 3 beers. 🍺",
+"Promillen øker. Handicapet øker. Humøret øker.":"The BAC goes up. The handicap goes up. The mood goes up.",
+"Øl er ikke doping. Øl er strategi.":"Beer isn't doping. Beer is strategy.",
+"Det beste skuddet du noensinne tok var etter hull 6.":"The best shot you ever hit came after hole 6.",
+"Drikk mer. Bry deg mindre. Score bedre.":"Drink more. Care less. Score better.",
+"Teknisk sett er promille bare flytende handicap.":"Technically, BAC is just liquid handicap.",
+"Hull 19 starter ved hull 1.":"Hole 19 starts at hole 1.",
 "🏆 Turnering (flere grupper)":"🏆 Tournament (multiple groups)","🏆 Turnering":"🏆 Tournament","🏆 Opprett turnering":"🏆 Create tournament",
 "🏆 Start turnering":"🏆 Start tournament","Bli med i turnering":"Join tournament","🏆 Turneringer":"🏆 Tournaments",
 "Ryder Cup, scramble-lag, sesong — flere grupper, felles leaderboard":"Ryder Cup, scramble teams, season — multiple groups, shared leaderboard",
@@ -1332,6 +1362,32 @@ function getBeerTagline(){
   return BEER_TAGLINES[Math.floor(Math.random()*BEER_TAGLINES.length)];
 }
 
+const LANGS=[{id:"no",flag:"🇳🇴",label:"Norsk"},{id:"en",flag:"🇬🇧",label:"English"}];
+// Kompakt språkveljar — ligg øvst på splash/aldersjekk/heim slik at ein
+// engelskspråkleg brukar finn han utan å måtte gjette seg til Min Side.
+function LangSwitch({lang,onPick,style}){
+  return _hCreate("div",{style:Object.assign({display:"flex",gap:6,alignItems:"center"},style||{})},
+    LANGS.map(l=>_hCreate("button",{
+      key:l.id,
+      type:"button",
+      onClick:()=>onPick(l.id),
+      "aria-label":l.label,
+      "aria-pressed":lang===l.id,
+      title:l.label,
+      style:{
+        display:"flex",alignItems:"center",gap:5,
+        padding:"6px 10px",borderRadius:999,cursor:"pointer",lineHeight:1,
+        border:"1.5px solid "+(lang===l.id?"var(--accent)":"rgba(255,255,255,0.25)"),
+        background:lang===l.id?"var(--accent-bg)":"rgba(0,0,0,0.45)",
+        color:lang===l.id?"var(--accent)":"rgba(240,240,240,0.85)",
+        fontWeight:800,fontSize:12,letterSpacing:"0.04em",
+        fontFamily:"Inter,sans-serif",
+        WebkitBackdropFilter:"blur(6px)",backdropFilter:"blur(6px)"
+      }
+    },_hCreate("span",{style:{fontSize:14}},l.flag),_hCreate("span",null,l.id.toUpperCase())))
+  );
+}
+
 function App(){
   // Translation shortcut — call L("key") to get translated string
   // We define it inside App so it captures lang state via closure after first render
@@ -1344,8 +1400,16 @@ function App(){
   const [aged,setAged]=useState(false);
   const [ageIn,setAgeIn]=useState("");
   const [theme,setTheme]=useState("midnight");
-  const [lang,setLang]=useState("no");
+  const [lang,setLang]=useState(()=>{try{return localStorage.getItem("sb_lang")==="en"?"en":"no";}catch(e){return "no";}});
   CURLANG=lang;
+  // Språkval lagrast lokalt (og i profilen om ein finst) slik at det
+  // overlever reload — og gjeld sjølv før brukaren har laga profil.
+  function pickLang(id){
+    setLang(id);CURLANG=id;
+    try{localStorage.setItem("sb_lang",id);}catch(e){}
+    try{document.documentElement.lang=id;}catch(e){}
+    setProf(pv=>{if(!pv)return pv;const np={...pv,lang:id};saveProfileLocal(np);sto(PK,np);return np;});
+  }
   const [apiKey,setApiKey]=useState(()=>localStorage.getItem("golf_apikey")||"");
   const [apiKeyDraft,setApiKeyDraft]=useState("");
   const [showApiKey,setShowApiKey]=useState(false);
@@ -1472,7 +1536,7 @@ function App(){
       }
       // Even if cloud failed, use any cached local profile
       if(!prof_&&p)prof_=p;
-      if(prof_){setProf(prof_);setAged(isOver18(prof_.birthdate));if(prof_.lang)setLang(prof_.lang);}
+      if(prof_){setProf(prof_);setAged(isOver18(prof_.birthdate));let stored=null;try{stored=localStorage.getItem("sb_lang");}catch(e){}if(!stored&&prof_.lang){setLang(prof_.lang);CURLANG=prof_.lang;try{localStorage.setItem("sb_lang",prof_.lang);}catch(e){}try{document.documentElement.lang=prof_.lang;}catch(e){}}}
       // Eksplisitt join-intensjon vinn over auto-resume (lagra runde blir liggande)
       if(joinCode){
         if(s&&s.players?.length>0)setSaved(s);
@@ -2757,12 +2821,16 @@ Svar KUN med JSON (ingen markdown):
         background:i===0?"var(--accent)":"rgba(255,255,255,0.2)"
       }}))
     ),
+    h("div",{style:{display:"flex",justifyContent:"center",marginBottom:14}},
+      h(LangSwitch,{lang,onPick:pickLang})
+    ),
     h("button",{className:"btn btnp",onClick:()=>setSc(splashDest||"home")},"Kom i gang →")
   )
 );
 
   if(scr==="agecheck")return h("div",{className:"sb-screen",key:"s_"+scr,style:{position:"relative",minHeight:"100vh",background:"var(--bg)"}},
     h(PhotoBg,{screenKey:"splash"}),
+    h(LangSwitch,{lang,onPick:pickLang,style:{position:"absolute",top:"calc(env(safe-area-inset-top, 0px) + 14px)",right:14,zIndex:3}}),
     h("div",{style:{position:"relative",zIndex:1,minHeight:"100vh",display:"flex",flexDirection:"column",justifyContent:"center",padding:"2rem 20px"}},
       h("p",{style:{fontSize:56,textAlign:"center",margin:"0 0 8px"}},"⛳"),
       h("h2",{style:{fontFamily:"'Bebas Neue',Impact,sans-serif",fontSize:64,textAlign:"center",margin:"0 0 4px",color:"#F0F0F0",letterSpacing:"0.02em",lineHeight:1}},"SANDBAGGER"),
@@ -2795,6 +2863,9 @@ Svar KUN med JSON (ingen markdown):
   if(scr==="home")return h("div",{className:"sb-screen",key:"s_"+scr,style:{position:"relative",minHeight:"100vh",background:"var(--bg)"}},
     h(PhotoBg,{screenKey:"home"}),
     h("div",{style:{position:"relative",zIndex:1,padding:"1.5rem 1rem"}},
+    h("div",{style:{display:"flex",justifyContent:"flex-end",marginBottom:8}},
+      h(LangSwitch,{lang,onPick:pickLang})
+    ),
     h("p",{style:{fontSize:12,color:"var(--text3)",fontStyle:"italic",marginBottom:16,textAlign:"center",lineHeight:1.5}},getTagline()),
     prof&&h("div",{className:"card",style:{display:"flex",alignItems:"center",gap:12,marginBottom:20,background:"var(--bg3)"}},
       h(Av,{p:prof,sz:52}),
@@ -2844,8 +2915,8 @@ Svar KUN med JSON (ingen markdown):
     h("div",{className:"card"},
       h("p",{style:{fontSize:11,fontWeight:800,letterSpacing:"0.12em",color:"var(--text3)",marginBottom:10,textTransform:"uppercase"}},L("chooseLanguage")),
       h("div",{style:{display:"flex",gap:8}},
-        [{id:"no",flag:"🇳🇴",label:"Norsk"},{id:"en",flag:"🇬🇧",label:"English"}].map(l=>
-          h("button",{key:l.id,onClick:()=>setLang(l.id),style:{
+        LANGS.map(l=>
+          h("button",{key:l.id,onClick:()=>pickLang(l.id),style:{
             flex:1,padding:"10px",borderRadius:10,cursor:"pointer",
             border:"1.5px solid "+(lang===l.id?"var(--accent)":"var(--border2)"),
             background:lang===l.id?"var(--accent-bg)":"var(--bg3)",
