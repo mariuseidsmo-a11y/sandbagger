@@ -1,6 +1,6 @@
 /* Sandbagger service worker — gjør appen installerbar + offline-tålig.
    Bump CACHE-versjonen når du vil tvinge ny app-shell-cache. */
-const CACHE = 'sandbagger-v4';
+const CACHE = 'sandbagger-v5';
 const SHELL = [
   '/',
   '/index.html',
